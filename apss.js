@@ -138,11 +138,6 @@ const KATEGORI = [
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const wa  = pesan => `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
 
-/* Chip navigasi 
-document.getElementById("chipList").innerHTML = KATEGORI.map(k =>
-  `<span class="chip-label">${k.ikon} ${esc(k.nama.replace(" Apps",""))}</span>` +
-  k.produk.map(p => `<a class="chip" href="#${p.id}">${esc(p.nama)}</a>`).join("")
-).join(""); */
 
 
 document.getElementById("chipList").innerHTML = KATEGORI.map(k =>
