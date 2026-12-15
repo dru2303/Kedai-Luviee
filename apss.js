@@ -1,5 +1,5 @@
 /* ============ EDIT DI SINI ============ */
-const NOMOR_WA = "6281234567890";   // format 62, tanpa 0 / + / spasi
+const NOMOR_WA = "6287823871405";   // format 62, tanpa 0 / + / spasi
 const NAMA_TOKO = "Kedai Luviee";
 
 /*
