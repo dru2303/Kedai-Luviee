@@ -192,6 +192,7 @@ document.getElementById("heroWA").href = umum;
 document.getElementById("floatWA").href = umum;
 document.getElementById("year").textContent = new Date().getFullYear();
 /* Pencarian aplikasi */
+const formCari = document.getElementById("formCari");
 const cari = document.getElementById("cari");
 const kosong = document.getElementById("kosong");
 
@@ -219,17 +220,23 @@ function saring() {
   });
 
   kosong.hidden = total > 0;
+  return total;
 }
 
-if (cari && kosong) {
-  cari.addEventListener("input", saring);
-  cari.addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const pertama = document.querySelector("#produk .product:not([hidden])");
-      if (pertama) pertama.scrollIntoView({ behavior: "smooth" });
+if (formCari && cari && kosong) {
+  // Klik tombol "Cari" (atau Enter) -> saring lalu lompat ke hasil pertama
+  formCari.addEventListener("submit", e => {
+    e.preventDefault();
+    if (saring() > 0) {
+      document.querySelector("#produk .product:not([hidden])")
+        .scrollIntoView({ behavior: "smooth" });
     }
   });
+
+  // Kalau kotak dikosongkan (mis. klik tanda X), tampilkan semua aplikasi lagi
+  cari.addEventListener("input", () => {
+    if (cari.value.trim() === "") saring();
+  });
 } else {
-  console.error("Kotak pencarian tidak ditemukan: cek id='cari' dan id='kosong' di HTML.");
+  console.error("Form pencarian tidak ditemukan: cek id='formCari', 'cari', dan 'kosong' di HTML.");
 }

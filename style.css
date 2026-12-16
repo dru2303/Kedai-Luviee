@@ -99,8 +99,10 @@ nav a:hover{color:var(--bow)}
 
 /* Kolom pencarian */
 .search-wrap{padding:24px 0 0}
-#cari{display:block;width:100%;max-width:520px;margin:0 auto;padding:13px 20px;border:2px solid var(--petal);border-radius:999px;font-family:inherit;font-size:1rem;color:var(--berry);background:var(--white)}
+.search-box{display:flex;gap:10px;max-width:520px;margin:0 auto}
+#cari{flex:1;min-width:0;padding:13px 20px;border:2px solid var(--petal);border-radius:999px;font-family:inherit;font-size:1rem;color:var(--berry);background:var(--white)}
 #cari:focus{outline:none;border-color:var(--bow)}
+.search-box .btn{padding:13px 26px}
 #kosong{text-align:center;color:var(--muted);margin-top:16px}
 
 /* ================= [09] SECTION TIAP APLIKASI ================= */
