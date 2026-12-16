@@ -191,3 +191,45 @@ const umum = wa(`Halo ${NAMA_TOKO}, saya mau tanya soal aplikasi premium.`);
 document.getElementById("heroWA").href = umum;
 document.getElementById("floatWA").href = umum;
 document.getElementById("year").textContent = new Date().getFullYear();
+/* Pencarian aplikasi */
+const cari = document.getElementById("cari");
+const kosong = document.getElementById("kosong");
+
+function saring() {
+  const kata = cari.value.trim().toLowerCase();
+  let total = 0, urut = 0;
+
+  document.querySelectorAll("#produk .category").forEach(kategori => {
+    let cocokDiKategori = 0;
+    let el = kategori.nextElementSibling;
+
+    while (el && !el.classList.contains("category")) {
+      const nama = el.querySelector("h3").textContent.toLowerCase();
+      const cocok = nama.includes(kata);
+      el.hidden = !cocok;
+      if (cocok) {
+        cocokDiKategori++;
+        el.classList.toggle("alt", urut++ % 2 === 1);
+      }
+      el = el.nextElementSibling;
+    }
+
+    kategori.hidden = cocokDiKategori === 0;
+    total += cocokDiKategori;
+  });
+
+  kosong.hidden = total > 0;
+}
+
+if (cari && kosong) {
+  cari.addEventListener("input", saring);
+  cari.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const pertama = document.querySelector("#produk .product:not([hidden])");
+      if (pertama) pertama.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+} else {
+  console.error("Kotak pencarian tidak ditemukan: cek id='cari' dan id='kosong' di HTML.");
+}

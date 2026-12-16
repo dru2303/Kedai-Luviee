@@ -97,6 +97,11 @@ nav a:hover{color:var(--bow)}
 .category h2{margin-bottom:4px}
 .category .sub{margin-bottom:0}
 
+/* Kolom pencarian */
+.search-wrap{padding:24px 0 0}
+#cari{display:block;width:100%;max-width:520px;margin:0 auto;padding:13px 20px;border:2px solid var(--petal);border-radius:999px;font-family:inherit;font-size:1rem;color:var(--berry);background:var(--white)}
+#cari:focus{outline:none;border-color:var(--bow)}
+#kosong{text-align:center;color:var(--muted);margin-top:16px}
 
 /* ================= [09] SECTION TIAP APLIKASI ================= */
 /* --- Section & latar selang-seling --- */
