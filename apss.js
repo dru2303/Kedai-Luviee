@@ -191,6 +191,7 @@ const umum = wa(`Halo ${NAMA_TOKO}, saya mau tanya soal aplikasi premium.`);
 document.getElementById("heroWA").href = umum;
 document.getElementById("floatWA").href = umum;
 document.getElementById("year").textContent = new Date().getFullYear();
+
 /* Pencarian aplikasi */
 const formCari = document.getElementById("formCari");
 const cari = document.getElementById("cari");

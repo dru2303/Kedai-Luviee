@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/Kedai-Luviee/style.css">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
     
@@ -23,6 +23,15 @@
 <header>
   <div class="wrap">
     <a class="brand" href="#"><svg><use href="#bow"/></svg> Kedai Luviee</a>
+  <div class="search-wrap">
+  <div class="wrap">
+    <form id="formCari" class="search-box">
+      <input type="search" id="cari" placeholder="Cari aplikasi... (mis. Netflix, Canva)" aria-label="Cari aplikasi">
+      <button type="submit" class="btn">Cari</button>
+    </form>
+    <p id="kosong" hidden>Aplikasi tidak ditemukan. Coba kata lain atau tanya admin lewat WhatsApp.</p>
+  </div>
+</div>
     <nav>
       <a href="#produk">Produk</a>
       <a href="#keunggulan">Keunggulan</a>
@@ -58,15 +67,7 @@
     </div>
   </section>
 
-<div class="search-wrap">
-  <div class="wrap">
-    <form id="formCari" class="search-box">
-      <input type="search" id="cari" placeholder="Cari aplikasi... (mis. Netflix, Canva)" aria-label="Cari aplikasi">
-      <button type="submit" class="btn">Cari</button>
-    </form>
-    <p id="kosong" hidden>Aplikasi tidak ditemukan. Coba kata lain atau tanya admin lewat WhatsApp.</p>
-  </div>
-</div>
+
 
   <div id="produk"></div>
 
@@ -103,6 +104,6 @@
 
 <a class="wa-float" id="floatWA" href="#" target="_blank" rel="noopener">Chat Admin Imup</a>
 
-<script src="/Kedai-Luviee/apss.js"></script>
+<script src="/apss.js"></script>
 </body>
 </html>
